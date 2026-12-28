@@ -1,0 +1,58 @@
+# Tes macros personnelles. Ce fichier est prioritaire sur tout le reste :
+# sur regles.txt ET sur les \newcommand trouvés dans les fichiers .tex.
+# Une règle par ligne. Les lignes qui commencent par # sont ignorées.
+#
+# Exemples de formats :
+#   \R = R                       la commande \R devient R
+#   \abs[1] = |#1|               une commande à 1 argument ; #1 = l'argument converti
+#   \norme[1] := \left\|#1\right\|   := veut dire : remplacé par ce LaTeX, puis converti
+#   mot \ssi = <=>               mot entouré d'espaces
+#   fonction \ch = ch            nom de fonction
+#   grand \somme = sum           grand opérateur : espace après les bornes
+#   bloc \Rq = Remarque          encadré "Remarque: ..." sur sa ligne
+#   \prof[1] =                   supprime la commande et son argument
+#   {ESPACE} = un espace, {NL} = un retour à la ligne, #P1 = argument entre parenthèses si besoin
+#
+# Environnements :
+#   thm Def = Définition         numéroté (1.1, 1.2...)
+#   preuve demo = Démo           reprend le numéro de l'énoncé précédent
+#   exo exo = EXERCICE           exercices numérotés à part
+#   supprime tikzpicture = [Figure]
+#
+# Après chaque conversion, le purgeur liste les commandes qu'il ne connaît pas :
+# ajoute-les ici.
+
+# --- Version prof : on garde tout le contenu, même si le .tex est réglé en version élève
+\prof[1] = #1
+\profa[1] = #1
+\profb[1] = #1
+\pr[1] = #1
+\trou[1] = #1
+\troup[1] = #1
+\troud[1] = #1
+\troun[1] = #1
+\solution[1] = #1
+\eleve[1] =
+\ligne[1] =
+\pligne[1] =
+\enonce[1] = #1
+
+# --- Tes notations
+\L = L
+\Rps = R_+^*
+
+# --- Ajoutées après le premier test sur tes cours
+\tb[1] = #1
+\tt =
+\ite = 
+bloc \exo = Exercice
+
+# --- Numérotation de tes devoirs (DS, DM, IC) : Exercice N, Problème N, 1), 1a.
+\ex := \stepcounter{ex}\setcounter{num}{0}\setcounter{snum}{0}{NL}Exercice \arabic{ex}{NL}
+\pb := \stepcounter{ex}\setcounter{num}{0}\setcounter{snum}{0}{NL}Problème \arabic{ex}{NL}
+\q[1] := \stepcounter{num}\setcounter{snum}{0}{NL}\arabic{num}) #1{NL}
+\sq[1] := \stepcounter{snum}{NL}\arabic{num}\alph{snum}. #1{NL}
+\ssq[1] := {NL}— #1{NL}
+\p[1] := \stepcounter{par}{NL}Partie \Roman{par}. #1{NL}
+\leftmargin =
+\hjump =

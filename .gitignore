@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# Guides sous droit d'auteur : voir ref/SOURCES.md
+ref/guides/
+ref/lshort/
